@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InnoVerse - Innovation & Achievement Showcase | Pandit Shambhunath Shukla University</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* University Color Palette - Consistent with previous pages */
+            --primary-teal: #008080;
+            --secondary-teal: #006666;
+            --accent-teal: #00a3a3;
+            --light-teal: #e0f2f1;
+            --primary-white: #ffffff;
+            --off-white: #f8f9fa;
+            --light-gray: #f1f3f4;
+            --medium-gray: #e5e7eb;
+            --dark-gray: #6b7280;
+            --text-primary: #1f2937;
+            --text-secondary: #4b5563;
+            
+            /* Innovation Accent Colors */
+            --innovation-blue: #2563eb;
+            --innovation-purple: #7c3aed;
+            --innovation-green: #059669;
+            --innovation-orange: #ea580c;
+            
+            /* Typography */
+            --font-primary: 'Inter', sans-serif;
+            --font-secondary: 'Source Sans Pro', sans-serif;
+            
+            /* Spacing & Effects */
+            --border-radius: 10px;
+            --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow-medium: 0 6px 16px rgba(0, 0, 0, 0.08);
+            --shadow-elevated: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background-color: var(--primary-white);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header - Consistent with University Site */
+        header {
+            background-color: var(--primary-white);
+            padding: 1.2rem 0;
+            border-bottom: 1px solid var(--medium-gray);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-teal), var(--accent-teal));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .logo-subtitle {
+            font-size: 0.8rem;
+            color: var(--dark-gray);
+            font-weight: 400;
+            margin-top: 0.1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            font-family: var(--font-primary);
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition-normal);
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-teal);
+        }
+
+        .nav-link.active {
+            color: var(--primary-teal);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary-teal);
+        }
+
+        /* Page Header / Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--off-white) 0%, var(--primary-white) 100%);
+            padding: 5rem 0 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            font-weight: 400;
+        }
+
+        .hero-accent {
+            color: var(--primary-teal);
+        }
+
+        /* Decorative Elements */
+        .hero-decoration {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--light-teal) 0%, transparent 70%);
+            z-index: 1;
+        }
+
+        .hero-decoration-1 {
+            top: -150px;
+            right: -100px;
+        }
+
+        .hero-decoration-2 {
+            bottom: -150px;
+            left: -100px;
+            background: radial-gradient(circle, rgba(0, 163, 163, 0.1) 0%, transparent 70%);
+        }
+
+        /* Innovation Stats */
+        .innovation-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-teal);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--dark-gray);
+            font-weight: 500;
+        }
+
+        /* Innovation Cards Grid */
+        .innovation-section {
+            padding: 4rem 0;
+            background-color: var(--primary-white);
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+        /* Category Filter */
+        .category-filter {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 0.6rem 1.2rem;
+            background-color: var(--primary-white);
+            border: 1px solid var(--medium-gray);
+            border-radius: 30px;
+            font-family: var(--font-primary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition-normal);
+        }
+
+        .category-btn:hover {
+            border-color: var(--primary-teal);
+            color: var(--primary-teal);
+        }
+
+        .category-btn.active {
+            background-color: var(--primary-teal);
+            color: white;
+            border-color: var(--primary-teal);
+        }
+
+        /* Innovation Cards Grid */
+        .innovation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .innovation-card {
+            background-color: var(--primary-white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            border: 1px solid var(--medium-gray);
+            transition: var(--transition-normal);
+            box-shadow: var(--shadow-subtle);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .innovation-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-elevated);
+            border-color: var(--primary-teal);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            transition: var(--transition-slow);
+            background-color: var(--light-gray);
+        }
+
+        .innovation-card:hover .card-image {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-category {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            align-self: flex-start;
+        }
+
+        .category-research {
+            background-color: rgba(37, 99, 235, 0.1);
+            color: var(--innovation-blue);
+        }
+
+        .category-patent {
+            background-color: rgba(124, 58, 237, 0.1);
+            color: var(--innovation-purple);
+        }
+
+        .category-startup {
+            background-color: rgba(5, 150, 105, 0.1);
+            color: var(--innovation-green);
+        }
+
+        .category-award {
+            background-color: rgba(234, 88, 12, 0.1);
+            color: var(--innovation-orange);
+        }
+
+        .category-lab {
+            background-color: rgba(0, 128, 128, 0.1);
+            color: var(--primary-teal);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+
+        .card-description {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            flex-grow: 1;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .card-date {
+            font-size: 0.85rem;
+            color: var(--dark-gray);
+        }
+
+        .explore-btn {
+            padding: 0.5rem 1rem;
+            background-color: transparent;
+            border: 1px solid var(--primary-teal);
+            color: var(--primary-teal);
+            border-radius: var(--border-radius);
+            font-family: var(--font-primary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .explore-btn:hover {
+            background-color: var(--primary-teal);
+            color: white;
+        }
+
+        /* Featured Achievements Section */
+        .featured-section {
+            padding: 4rem 0;
+            background-color: var(--off-white);
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .featured-card {
+            background-color: var(--primary-white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            border: 1px solid var(--medium-gray);
+            box-shadow: var(--shadow-medium);
+            transition: var(--transition-normal);
+        }
+
+        .featured-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-elevated);
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: var(--primary-teal);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .featured-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .featured-content {
+            padding: 1.5rem;
+        }
+
+        .featured-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        /* Innovation Ecosystem Section */
+        .ecosystem-section {
+            padding: 4rem 0;
+            background-color: var(--primary-white);
+        }
+
+        .ecosystem-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .ecosystem-visual {
+            width: 100%;
+            max-width: 800px;
+            margin: 3rem auto;
+            position: relative;
+        }
+
+        .ecosystem-node {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--primary-white);
+            border: 2px solid var(--light-teal);
+            box-shadow: var(--shadow-medium);
+            transition: var(--transition-normal);
+        }
+
+        .ecosystem-node:hover {
+            transform: scale(1.1);
+            border-color: var(--primary-teal);
+        }
+
+        .node-icon {
+            font-size: 1.5rem;
+            color: var(--primary-teal);
+        }
+
+        .node-research { top: 20%; left: 10%; }
+        .node-patent { top: 10%; left: 50%; transform: translateX(-50%); }
+        .node-startup { top: 20%; right: 10%; }
+        .node-collaboration { top: 50%; left: 20%; transform: translateY(-50%); }
+        .node-incubation { top: 50%; right: 20%; transform: translateY(-50%); }
+        .node-impact { bottom: 20%; left: 50%; transform: translateX(-50%); }
+
+        .node-label {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        /* Call to Action Section */
+        .cta-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, var(--light-teal) 0%, var(--primary-white) 100%);
+            text-align: center;
+        }
+
+        .cta-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .cta-subtitle {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            padding: 0.9rem 2rem;
+            border-radius: var(--border-radius);
+            font-family: var(--font-primary);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-normal);
+        }
+
+        .cta-btn-primary {
+            background-color: var(--primary-teal);
+            color: white;
+            border: none;
+        }
+
+        .cta-btn-primary:hover {
+            background-color: var(--secondary-teal);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .cta-btn-secondary {
+            background-color: transparent;
+            color: var(--primary-teal);
+            border: 2px solid var(--primary-teal);
+        }
+
+        .cta-btn-secondary:hover {
+            background-color: var(--primary-teal);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-primary);
+            color: white;
+            padding: 3rem 0 2rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition-normal);
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.85rem;
+        }
+
+        .university-name {
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .innovation-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            
+            .featured-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .ecosystem-visual {
+                height: 500px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                gap: 1.5rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .innovation-stats {
+                gap: 2rem;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .section-container,
+            .hero-container {
+                padding: 0 1.5rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .innovation-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-filter {
+                gap: 0.3rem;
+            }
+            
+            .category-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.85rem;
+            }
+            
+            .ecosystem-visual {
+                height: 400px;
+            }
+            
+            .ecosystem-node {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .node-icon {
+                font-size: 1.2rem;
+            }
+            
+            .node-label {
+                font-size: 0.7rem;
+                bottom: -25px;
+            }
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <div>
+                    <div class="logo-text">InnoVerse</div>
+                    <div class="logo-subtitle">Pandit Shambhunath Shukla University</div>
+                </div>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="#" class="nav-link">Home</a>
+                <a href="#" class="nav-link">Academics</a>
+                <a href="#" class="nav-link active">Innovation</a>
+                <a href="#" class="nav-link">Research</a>
+                <a href="#" class="nav-link">Campus</a>
+                <a href="#" class="nav-link">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header / Hero Section -->
+    <section class="hero-section">
+        <div class="hero-decoration hero-decoration-1"></div>
+        <div class="hero-decoration hero-decoration-2"></div>
+        
+        <div class="hero-container">
+            <h1 class="hero-title fade-in">InnoVerse: <span class="hero-accent">Innovation in Motion</span></h1>
+            <p class="hero-subtitle fade-in">
+                Celebrating research breakthroughs, patents, startups, and academic achievements that define our university's 
+                innovative spirit and impact on society.
+            </p>
+            
+            <div class="innovation-stats">
+                <div class="stat-item fade-in">
+                    <div class="stat-number" data-count="150">0</div>
+                    <div class="stat-label">Research Projects</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <div class="stat-number" data-count="42">0</div>
+                    <div class="stat-label">Patents Filed</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <div class="stat-number" data-count="28">0</div>
+                    <div class="stat-label">Startups Incubated</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <div class="stat-number" data-count="67">0</div>
+                    <div class="stat-label">National Awards</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Innovation Cards Grid -->
+    <section class="innovation-section">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">Innovation Showcase</h2>
+                <p class="section-subtitle">Explore our groundbreaking projects, patents, startups, and academic achievements across disciplines</p>
+            </div>
+            
+            <div class="category-filter fade-in">
+                <button class="category-btn active" data-filter="all">All Innovations</button>
+                <button class="category-btn" data-filter="research">Research Projects</button>
+                <button class="category-btn" data-filter="patent">Patents</button>
+                <button class="category-btn" data-filter="startup">Startups</button>
+                <button class="category-btn" data-filter="award">Awards</button>
+                <button class="category-btn" data-filter="lab">Innovation Labs</button>
+            </div>
+            
+            <div class="innovation-grid">
+                <!-- Research Project Card -->
+                <article class="innovation-card fade-in" data-category="research">
+                    <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="AI Research" class="card-image">
+                    <div class="card-content">
+                        <span class="card-category category-research">Research Project</span>
+                        <h3 class="card-title">AI-Powered Crop Disease Detection</h3>
+                        <p class="card-description">Developing machine learning models to identify plant diseases early using smartphone camera images, helping farmers reduce crop losses.</p>
+                        <div class="card-meta">
+                            <span class="card-date">Ongoing · Dept. of Computer Science</span>
+                            <button class="explore-btn">
+                                <i class="fas fa-arrow-right"></i> Explore
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- Patent Card -->
+                <article class="innovation-card fade-in" data-category="patent">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Water Purification" class="card-image">
+                    <div class="card-content">
+                        <span class="card-category category-patent">Patent</span>
+                        <h3 class="card-title">Low-Cost Water Purification System</h3>
+                        <p class="card-description">Novel filtration technology using locally available materials to provide clean drinking water in rural communities at minimal cost.</p>
+                        <div class="card-meta">
+                            <span class="card-date">2024 · Patent No. IN2024123456</span>
+                            <button class="explore-btn">
+                                <i class="fas fa-arrow-right"></i> Details
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- Startup Card -->
+                <article class="innovation-card fade-in" data-category="startup">
+                    <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="EdTech Startup" class="card-image">
+                    <div class="card-content">
+                        <span class="card-category category-startup">Startup</span>
+                        <h3 class="card-title">EduVerse Learning Platform</h3>
+                        <p class="card-description">AI-driven personalized learning platform founded by university alumni, now serving over 50,000 students across the country.</p>
+                        <div class="card-meta">
+                            <span class="card-date">2023 · Seed Funding: $500K</span>
+                            <button class="explore-btn">
+                                <i class="fas fa-arrow-right"></i> Visit
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- Award Card -->
+                <article class="innovation-card fade-in" data-category="award">
+                    <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Award Ceremony" class="card-image">
+                    <div class="card-content">
+                        <span class="card-category category-award">National Award</span>
+                        <h3 class="card-title">Best University Innovation Ecosystem 2024</h3>
+                        <p class="card-description">Recognized by the Ministry of Education for outstanding contribution to fostering innovation and entrepreneurship among students.</p>
+                        <div class="card-meta">
+                            <span class="card-date">2024 · Ministry of Education</span>
+                            <button class="explore-btn">
+                                <i class="fas fa-arrow-right"></i> Read More
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- Innovation Lab Card -->
+                <article class="innovation-card fade-in" data-category="lab">
+                    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Robotics Lab" class="card-image">
+                    <div class="card-content">
+                        <span class="card-category category-lab">Innovation Lab</span>
+                        <h3 class="card-title">Advanced Robotics & AI Laboratory</h3>
+                        <p class="card-description">State-of-the-art facility for robotics research, equipped with industrial robots, 3D printers, and AI computing infrastructure.</p>
+                        <div class="card-meta">
+                            <span class="card-date">Est. 2022 · 24/7 Access</span>
+                            <button class="explore-btn">
+                                <i class="fas fa-arrow-right"></i> Tour
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- Research Project Card 2 -->
+                <article class="innovation-card fade-in" data-category="research">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Renewable Energy" class="card-image">
+                    <div class="card-content">
+                        <span class="card-category category-research">Research Project</span>
+                        <h3 class="card-title">Solar-Powered Water Desalination</h3>
+                        <p class="card-description">Developing efficient solar-powered systems for seawater desalination to address water scarcity in coastal regions.</p>
+                        <div class="card-meta">
+                            <span class="card-date">2023-2025 · Dept. of Engineering</span>
+                            <button class="explore-btn">
+                                <i class="fas fa-arrow-right"></i> Explore
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Achievements Section -->
+    <section class="featured-section">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">Featured Achievements</h2>
+                <p class="section-subtitle">Notable milestones and recognitions that highlight our university's impact</p>
+            </div>
+            
+            <div class="featured-grid">
+                <div class="featured-card fade-in">
+                    <div class="featured-badge">Top Recognition</div>
+                    <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="University Ranking" class="featured-image">
+                    <div class="featured-content">
+                        <h3 class="featured-title">Top 50 Innovation Universities in India</h3>
+                        <p class="card-description">Ranked among the top 50 most innovative universities in India by the National Institutional Ranking Framework (NIRF) 2024.</p>
+                        <button class="explore-btn" style="margin-top: 1rem;">
+                            <i class="fas fa-chart-line"></i> View Ranking Details
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="featured-card fade-in">
+                    <div class="featured-badge">Major Grant</div>
+                    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Research Grant" class="featured-image">
+                    <div class="featured-content">
+                        <h3 class="featured-title">$2M Grant for Quantum Computing Research</h3>
+                        <p class="card-description">Received major funding from the Department of Science & Technology to establish a quantum computing research center.</p>
+                        <button class="explore-btn" style="margin-top: 1rem;">
+                            <i class="fas fa-flask"></i> Explore Research
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Innovation Ecosystem Section -->
+    <section class="ecosystem-section">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">Innovation Ecosystem</h2>
+                <p class="section-subtitle">A connected network of research, development, and impact</p>
+            </div>
+            
+            <div class="ecosystem-container">
+                <div class="ecosystem-visual fade-in">
+                    <!-- Research Node -->
+                    <div class="ecosystem-node node-research">
+                        <i class="fas fa-flask node-icon"></i>
+                        <div class="node-label">Research</div>
+                    </div>
+                    
+                    <!-- Patent Node -->
+                    <div class="ecosystem-node node-patent">
+                        <i class="fas fa-certificate node-icon"></i>
+                        <div class="node-label">Patents</div>
+                    </div>
+                    
+                    <!-- Startup Node -->
+                    <div class="ecosystem-node node-startup">
+                        <i class="fas fa-rocket node-icon"></i>
+                        <div class="node-label">Startups</div>
+                    </div>
+                    
+                    <!-- Collaboration Node -->
+                    <div class="ecosystem-node node-collaboration">
+                        <i class="fas fa-handshake node-icon"></i>
+                        <div class="node-label">Collaboration</div>
+                    </div>
+                    
+                    <!-- Incubation Node -->
+                    <div class="ecosystem-node node-incubation">
+                        <i class="fas fa-seedling node-icon"></i>
+                        <div class="node-label">Incubation</div>
+                    </div>
+                    
+                    <!-- Impact Node -->
+                    <div class="ecosystem-node node-impact">
+                        <i class="fas fa-chart-line node-icon"></i>
+                        <div class="node-label">Impact</div>
+                    </div>
+                </div>
+                
+                <p class="section-subtitle fade-in" style="max-width: 800px;">
+                    Our innovation ecosystem connects fundamental research with practical applications, 
+                    fostering collaborations between academia, industry, and government to create meaningful 
+                    societal impact.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="cta-section">
+        <div class="section-container">
+            <h2 class="cta-title fade-in">Join Our Innovation Journey</h2>
+            <p class="cta-subtitle fade-in">
+                Whether you're a student, researcher, or industry partner, there are opportunities to 
+                collaborate, innovate, and create impact together.
+            </p>
+            
+            <div class="cta-buttons fade-in">
+                <button class="cta-btn cta-btn-primary">
+                    <i class="fas fa-compass"></i> Explore All Innovations
+                </button>
+                <button class="cta-btn cta-btn-secondary">
+                    <i class="fas fa-users"></i> Join Research Community
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="university-name">Pandit Shambhunath Shukla University</div>
+                    <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.9rem; margin-top: 0.5rem;">
+                        A center of excellence in education, research, and innovation.
+                    </p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Innovation</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Research Projects</a></li>
+                        <li><a href="#">Patents</a></li>
+                        <li><a href="#">Startups</a></li>
+                        <li><a href="#">Innovation Labs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Research Funding</a></li>
+                        <li><a href="#">Incubation Center</a></li>
+                        <li><a href="#">Industry Partnerships</a></li>
+                        <li><a href="#">Innovation Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Connect</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Contact Innovation Office</a></li>
+                        <li><a href="#">Submit Project Idea</a></li>
+                        <li><a href="#">Partner with Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2025 Pandit Shambhunath Shukla University - InnoVerse. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animated counter for statistics
+            const statNumbers = document.querySelectorAll('.stat-number');
+            
+            statNumbers.forEach(stat => {
+                const target = parseInt(stat.getAttribute('data-count'));
+                const duration = 2000; // 2 seconds
+                const increment = target / (duration / 16); // 60fps
+                let current = 0;
+                
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        stat.textContent = Math.floor(current);
+                        setTimeout(updateCounter, 16);
+                    } else {
+                        stat.textContent = target;
+                    }
+                };
+                
+                // Start counter when element is in viewport
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            updateCounter();
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.5 });
+                
+                observer.observe(stat);
+            });
+            
+            // Category filter functionality
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            const innovationCards = document.querySelectorAll('.innovation-card');
+            
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const filter = this.getAttribute('data-filter');
+                    
+                    // Filter innovation cards
+                    innovationCards.forEach(card => {
+                        const category = card.getAttribute('data-category');
+                        
+                        if (filter === 'all' || category === filter) {
+                            card.style.display = 'flex';
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'translateY(0)';
+                            }, 10);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(20px)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+            
+            // Intersection Observer for scroll animations
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const fadeObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        fadeObserver.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            fadeElements.forEach(element => {
+                fadeObserver.observe(element);
+            });
+            
+            // Card hover effects
+            innovationCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    const image = this.querySelector('.card-image');
+                    if (image) {
+                        image.style.transform = 'scale(1.05)';
+                    }
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    const image = this.querySelector('.card-image');
+                    if (image) {
+                        image.style.transform = 'scale(1)';
+                    }
+                });
+            });
+            
+            // Ecosystem node interactions
+            const ecosystemNodes = document.querySelectorAll('.ecosystem-node');
+            
+            ecosystemNodes.forEach(node => {
+                node.addEventListener('mouseenter', function() {
+                    const label = this.querySelector('.node-label');
+                    if (label) {
+                        label.style.color = 'var(--primary-teal)';
+                        label.style.fontWeight = '700';
+                    }
+                });
+                
+                node.addEventListener('mouseleave', function() {
+                    const label = this.querySelector('.node-label');
+                    if (label) {
+                        label.style.color = '';
+                        label.style.fontWeight = '';
+                    }
+                });
+            });
+            
+            // CTA button interactions
+            const ctaButtons = document.querySelectorAll('.cta-btn');
+            
+            ctaButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Add click effect
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                    
+                    // Handle button actions
+                    if (this.classList.contains('cta-btn-primary')) {
+                        // Scroll to innovation grid
+                        document.querySelector('.innovation-section').scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    } else if (this.classList.contains('cta-btn-secondary')) {
+                        // Show modal or redirect to community page
+                        alert('Redirecting to research community portal...');
+                    }
+                });
+            });
+            
+            // Explore button interactions
+            const exploreButtons = document.querySelectorAll('.explore-btn');
+            
+            exploreButtons.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    
+                    const card = this.closest('.innovation-card');
+                    const title = card.querySelector('.card-title').textContent;
+                    const category = card.querySelector('.card-category').textContent;
+                    
+                    // Show modal with more details
+                    showInnovationModal(title, category);
+                });
+            });
+            
+            // Function to show innovation modal
+            function showInnovationModal(title, category) {
+                // In a real implementation, this would show a modal with detailed information
+                // For this demo, we'll show an alert
+                alert(`Opening details for:\n\n"${title}"\n\nCategory: ${category}\n\nIn a real implementation, this would display a detailed modal with full project information, images, team members, and related resources.`);
+            }
+            
+            // Update active nav link on scroll
+            window.addEventListener('scroll', function() {
+                const sections = document.querySelectorAll('section');
+                const navLinks = document.querySelectorAll('.nav-link');
+                
+                let currentSection = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (window.pageYOffset >= sectionTop - 150) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.textContent === 'Innovation') {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

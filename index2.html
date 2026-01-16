@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosmoSphere - Faculty-Led Academic Network</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=IBM+Plex+Serif:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Cosmic Color Palette */
+            --space-black: #0a0e17;
+            --charcoal: #121826;
+            --midnight-blue: #1a2236;
+            --nebula-purple: #2a1e3a;
+            --deep-space: #0d1117;
+            --cosmic-cyan: #00e0ff;
+            --electric-blue: #3d5afe;
+            --accent-gold: #ffd166;
+            --off-white: #f5f7fa;
+            --muted-gray: #94a3b8;
+            
+            /* Typography */
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'IBM Plex Serif', serif;
+            --font-ui: 'Inter', sans-serif;
+            
+            /* Effects */
+            --glow-cyan: 0 0 15px rgba(0, 224, 255, 0.5);
+            --glow-blue: 0 0 15px rgba(61, 90, 254, 0.3);
+            --glow-gold: 0 0 10px rgba(255, 209, 102, 0.2);
+            
+            /* Spacing */
+            --section-padding: 5rem 0;
+            --card-border-radius: 12px;
+            --transition-slow: 0.5s ease;
+            --transition-normal: 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--space-black);
+            color: var(--off-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            font-weight: 300;
+        }
+
+        /* Animated Starfield Background */
+        #starfield {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(to bottom, #000428, #0a0e17, #121826);
+        }
+
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+        }
+
+        /* Nebula Overlay */
+        .nebula {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(61, 90, 254, 0.4) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(42, 30, 58, 0.6) 0%, transparent 40%),
+                radial-gradient(circle at 40% 80%, rgba(0, 224, 255, 0.3) 0%, transparent 30%);
+            filter: blur(60px);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header */
+        header {
+            padding: 2rem 0;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(10, 14, 23, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition-normal);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, var(--cosmic-cyan), var(--electric-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--glow-cyan);
+            animation: pulse 4s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: var(--glow-cyan); }
+            100% { transform: scale(1.05); box-shadow: 0 0 20px rgba(0, 224, 255, 0.7); }
+        }
+
+        .logo-text {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--off-white), var(--muted-gray));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-link {
+            font-family: var(--font-ui);
+            font-weight: 400;
+            color: var(--muted-gray);
+            text-decoration: none;
+            transition: var(--transition-normal);
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        .nav-link:hover {
+            color: var(--off-white);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--cosmic-cyan);
+            transition: var(--transition-normal);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border-radius: 4px;
+            font-family: var(--font-ui);
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            border: none;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--cosmic-cyan);
+            border: 1px solid rgba(0, 224, 255, 0.3);
+        }
+
+        .btn-outline:hover {
+            background: rgba(0, 224, 255, 0.1);
+            border-color: var(--cosmic-cyan);
+            box-shadow: var(--glow-cyan);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--electric-blue), var(--cosmic-cyan));
+            color: var(--space-black);
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 224, 255, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 12rem 0 8rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--off-white), var(--cosmic-cyan));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--muted-gray);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+
+        /* Featured Essays Section */
+        .featured-essays {
+            padding: var(--section-padding);
+        }
+
+        .section-header {
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(to right, var(--electric-blue), var(--cosmic-cyan));
+        }
+
+        .section-subtitle {
+            color: var(--muted-gray);
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        .essays-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .essay-card {
+            background: rgba(26, 34, 54, 0.6);
+            border-radius: var(--card-border-radius);
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition-normal);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .essay-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 224, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .essay-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, var(--electric-blue), var(--cosmic-cyan));
+        }
+
+        .essay-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            font-family: var(--font-ui);
+            font-size: 0.85rem;
+            color: var(--muted-gray);
+        }
+
+        .essay-author {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .author-affiliation {
+            font-style: italic;
+            color: var(--accent-gold);
+        }
+
+        .reading-time {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .essay-title {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+            color: var(--off-white);
+        }
+
+        .essay-excerpt {
+            color: var(--muted-gray);
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        .essay-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            padding: 0.3rem 0.8rem;
+            background: rgba(0, 224, 255, 0.1);
+            color: var(--cosmic-cyan);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(0, 224, 255, 0.2);
+        }
+
+        /* Discussions Section */
+        .discussions {
+            padding: var(--section-padding);
+            background-color: rgba(18, 24, 38, 0.5);
+        }
+
+        .discussions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .discussion-card {
+            background: rgba(10, 14, 23, 0.7);
+            border-radius: var(--card-border-radius);
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition-normal);
+        }
+
+        .discussion-card:hover {
+            border-color: rgba(61, 90, 254, 0.2);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .discussion-badges {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .badge-moderated {
+            background: rgba(255, 209, 102, 0.1);
+            color: var(--accent-gold);
+            border: 1px solid rgba(255, 209, 102, 0.2);
+        }
+
+        .badge-reviewed {
+            background: rgba(0, 224, 255, 0.1);
+            color: var(--cosmic-cyan);
+            border: 1px solid rgba(0, 224, 255, 0.2);
+        }
+
+        .discussion-topic {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .discussion-excerpt {
+            color: var(--muted-gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .discussion-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--muted-gray);
+        }
+
+        .discussion-participants {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        /* Principles Section */
+        .principles {
+            padding: var(--section-padding);
+        }
+
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .principle-card {
+            text-align: center;
+            padding: 2.5rem 2rem;
+            background: rgba(26, 34, 54, 0.4);
+            border-radius: var(--card-border-radius);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition-normal);
+        }
+
+        .principle-card:hover {
+            transform: translateY(-5px);
+            background: rgba(26, 34, 54, 0.6);
+            border-color: rgba(61, 90, 254, 0.2);
+        }
+
+        .principle-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1.5rem;
+            background: rgba(0, 224, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--cosmic-cyan);
+        }
+
+        .principle-title {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .principle-description {
+            color: var(--muted-gray);
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 0 2rem;
+            background-color: rgba(10, 14, 23, 0.9);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--off-white);
+        }
+
+        .footer-tagline {
+            color: var(--muted-gray);
+            font-weight: 300;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-heading {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--off-white);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--muted-gray);
+            text-decoration: none;
+            transition: var(--transition-normal);
+            font-weight: 300;
+        }
+
+        .footer-links a:hover {
+            color: var(--cosmic-cyan);
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            color: var(--muted-gray);
+            font-size: 0.9rem;
+            font-weight: 300;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .essays-grid,
+            .discussions-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1.5rem;
+            }
+            
+            .hero {
+                padding: 10rem 0 6rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .essay-card,
+            .discussion-card {
+                padding: 1.5rem;
+            }
+            
+            .essays-grid,
+            .discussions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Parallax effect */
+        .parallax-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+            background-image: url('https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?ixlib=rb-4.0.3&auto=format&fit=crop&w=1471&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.05;
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="parallax-bg"></div>
+    <div id="starfield"></div>
+    <div class="nebula"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-atom"></i>
+                </div>
+                <div class="logo-text">CosmoSphere</div>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="chrono-gallery.html" class="nav-link" target="_blank">time-line</a>  
+                <a href="innoverse.html" class="nav-link">InnoVerse</a>
+                <a href="university.html" class="nav-link">university</a>
+               <a href="final.html" class="nav-link">landing Page</a>
+            </nav>
+            
+            <div class="auth-buttons">
+                <button class="btn btn-outline">Scholar Login</button>
+                <button class="btn btn-primary">Join as Faculty</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Exploring the Universe of Ideas</h1>
+                <p class="hero-subtitle">
+                    A faculty-led, moderated academic network dedicated to scholarly discourse in cosmology, quantum theory, relativity, and fundamental sciences. Engage in meaningful intellectual exchange, free from social media noise.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary">
+                        <i class="fas fa-book-open"></i> Read Essays
+                    </button>
+                    <button class="btn btn-outline">
+                        <i class="fas fa-user-graduate"></i> Join as Scholar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Essays Section -->
+    <section id="essays" class="featured-essays">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Featured Scholarly Essays</h2>
+                <p class="section-subtitle">Rigorously reviewed short-form academic essays by leading researchers and faculty members</p>
+            </div>
+            
+            <div class="essays-grid">
+                <!-- Essay 1 -->
+                <div class="essay-card">
+                    <div class="essay-meta">
+                        <div class="essay-author">
+                            <span>Dr. Elena Rodriguez</span>
+                            <span class="author-affiliation">MIT</span>
+                        </div>
+                        <div class="reading-time">
+                            <i class="far fa-clock"></i> 12 min read
+                        </div>
+                    </div>
+                    <h3 class="essay-title">Quantum Decoherence in Early Universe Inflation</h3>
+                    <p class="essay-excerpt">Examining the implications of quantum decoherence during cosmic inflation and its potential observational signatures in the CMB polarization patterns.</p>
+                    <div class="essay-tags">
+                        <span class="tag">Quantum Cosmology</span>
+                        <span class="tag">Inflation</span>
+                        <span class="tag">Theoretical Physics</span>
+                    </div>
+                </div>
+                
+                <!-- Essay 2 -->
+                <div class="essay-card">
+                    <div class="essay-meta">
+                        <div class="essay-author">
+                            <span>Prof. Kenji Tanaka</span>
+                            <span class="author-affiliation">University of Tokyo</span>
+                        </div>
+                        <div class="reading-time">
+                            <i class="far fa-clock"></i> 8 min read
+                        </div>
+                    </div>
+                    <h3 class="essay-title">The Holographic Principle and Black Hole Information Paradox</h3>
+                    <p class="essay-excerpt">A critical analysis of recent developments in holographic duality approaches to resolving the longstanding black hole information paradox.</p>
+                    <div class="essay-tags">
+                        <span class="tag">Black Holes</span>
+                        <span class="tag">Holography</span>
+                        <span class="tag">Quantum Gravity</span>
+                    </div>
+                </div>
+                
+                <!-- Essay 3 -->
+                <div class="essay-card">
+                    <div class="essay-meta">
+                        <div class="essay-author">
+                            <span>Dr. Maria Schmidt</span>
+                            <span class="author-affiliation">Max Planck Institute</span>
+                        </div>
+                        <div class="reading-time">
+                            <i class="far fa-clock"></i> 15 min read
+                        </div>
+                    </div>
+                    <h3 class="essay-title">Dark Energy as Emergent Phenomenon from Quantum Vacuum</h3>
+                    <p class="essay-excerpt">Proposing a novel framework where dark energy emerges as a macroscopic manifestation of quantum vacuum fluctuations at cosmological scales.</p>
+                    <div class="essay-tags">
+                        <span class="tag">Dark Energy</span>
+                        <span class="tag">Quantum Field Theory</span>
+                        <span class="tag">Cosmology</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Moderated Discussions Section -->
+    <section id="discussions" class="discussions">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Moderated Academic Discussions</h2>
+                <p class="section-subtitle">Faculty-led scholarly exchanges with rigorous moderation to maintain academic integrity</p>
+            </div>
+            
+            <div class="discussions-grid">
+                <!-- Discussion 1 -->
+                <div class="discussion-card">
+                    <div class="discussion-badges">
+                        <span class="badge badge-moderated">Faculty Moderated</span>
+                        <span class="badge badge-reviewed">Peer Reviewed</span>
+                    </div>
+                    <h3 class="discussion-topic">Interpretations of Quantum Mechanics: Foundational Debates</h3>
+                    <p class="discussion-excerpt">A multidisciplinary discussion examining the philosophical and physical implications of various quantum interpretations, from Copenhagen to Many-Worlds and QBism.</p>
+                    <div class="discussion-meta">
+                        <span>Started by: Prof. David Chen</span>
+                        <div class="discussion-participants">
+                            <i class="fas fa-users"></i> 24 participants
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Discussion 2 -->
+                <div class="discussion-card">
+                    <div class="discussion-badges">
+                        <span class="badge badge-moderated">Faculty Moderated</span>
+                        <span class="badge badge-reviewed">Peer Reviewed</span>
+                    </div>
+                    <h3 class="discussion-topic">Gravitational Wave Astronomy: Future Prospects</h3>
+                    <p class="discussion-excerpt">Exploring the potential of next-generation gravitational wave detectors and their implications for testing general relativity and probing extreme astrophysical phenomena.</p>
+                    <div class="discussion-meta">
+                        <span>Started by: Dr. Sarah Johnson</span>
+                        <div class="discussion-participants">
+                            <i class="fas fa-users"></i> 18 participants
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Discussion 3 -->
+                <div class="InnoVerse">
+                    <div class="discussion-badges">
+                        <span class="badge badge-moderated">Faculty Moderated</span>
+                        <span class="badge badge-reviewed">Peer Reviewed</span>
+                    </div>
+                    <h3 class="discussion-topic">The Arrow of Time in Cosmology and Thermodynamics</h3>
+                    <p class="discussion-excerpt">Examining the relationship between cosmological expansion, entropy, and the emergence of temporal asymmetry in physical laws.</p>
+                    <div class="discussion-meta">
+                        <span>Started by: Prof. Robert Williams</span>
+                        <div class="discussion-participants">
+                            <i class="fas fa-users"></i> 32 participants
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Principles Section -->
+    <section id="time-line" class="principles">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Core Principles</h2>
+                <p class="section-subtitle">The foundation of our academic integrity and scholarly environment</p>
+            </div>
+            
+            <div class="principles-grid">
+                <!-- Principle 1 -->
+                <div class="principle-card">
+                    <div class="principle-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="principle-title">Academic Integrity</h3>
+                    <p class="principle-description">All content undergoes rigorous verification. Citations, references, and proper attribution are mandatory for all contributions.</p>
+                </div>
+                
+                <!-- Principle 2 -->
+                <div class="principle-card">
+                    <div class="principle-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3 class="principle-title">Faculty Moderation</h3>
+                    <p class="principle-description">Every discussion is guided by faculty moderators to ensure scholarly depth and prevent misinformation.</p>
+                </div>
+                
+                <!-- Principle 3 -->
+                <div class="principle-card">
+                    <div class="principle-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3 class="principle-title">Meaningful Discourse</h3>
+                    <p class="principle-description">We prioritize substantive exchange over popularity metrics. No likes, no viral content—just intellectual engagement.</p>
+                </div>
+                
+                <!-- Principle 4 -->
+                <div class="principle-card">
+                    <div class="principle-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3 class="principle-title">Research-Driven Content</h3>
+                    <p class="principle-description">All essays and discussions must be grounded in established research methodologies and evidence-based reasoning.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">CosmoSphere</div>
+                    <p class="footer-tagline">A faculty-led academic network for cosmology, quantum theory, relativity, and fundamental sciences. Scholarly discourse without social media noise.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 class="footer-heading">Platform</h3>
+                    <ul class="footer-links">
+                        <li><a href="#time-line">Featured Essays</a></li>
+                        <li><a href="innoverse.html">Discussions</a></li>
+                        <li><a href="#">Principles</a></li>
+                        <li><a href="#">Submission Guidelines</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 class="footer-heading">Academic</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Editorial Board</a></li>
+                        <li><a href="#">Review Process</a></li>
+                        <li><a href="#">Ethics Statement</a></li>
+                        <li><a href="#">Research Collaboration</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 class="footer-heading">Connect</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Contact Editorial Team</a></li>
+                        <li><a href="#">Faculty Application</a></li>
+                        <li><a href="#">Institutional Partnerships</a></li>
+                        <li><a href="#">Newsletter</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2025 CosmoSphere Academic Network. All rights reserved.</p>
+                <p style="margin-top: 0.5rem; font-size: 0.8rem; color: rgba(148, 163, 184, 0.6);">Designed for serious scholarship in fundamental sciences</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Create animated starfield
+        function createStarfield() {
+            const starfield = document.getElementById('starfield');
+            const starCount = 150;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                // Random position
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                
+                // Random size and opacity
+                const size = Math.random() * 3;
+                const opacity = Math.random() * 0.7 + 0.3;
+                
+                // Random animation delay and duration
+                const delay = Math.random() * 5;
+                const duration = Math.random() * 10 + 10;
+                
+                star.style.left = `${x}%`;
+                star.style.top = `${y}%`;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.opacity = opacity;
+                star.style.animation = `twinkle ${duration}s infinite ${delay}s`;
+                
+                starfield.appendChild(star);
+            }
+        }
+        
+        // Add CSS for twinkling animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes twinkle {
+                0%, 100% { opacity: 0.3; }
+                50% { opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Parallax effect on scroll
+        function updateParallax() {
+            const scrolled = window.pageYOffset;
+            const parallaxBg = document.querySelector('.parallax-bg');
+            if (parallaxBg) {
+                parallaxBg.style.transform = `translateY(${scrolled * 0.3}px)`;
+            }
+        }
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Header scroll effect
+        let lastScroll = 0;
+        window.addEventListener('scroll', function() {
+            const currentScroll = window.pageYOffset;
+            const header = document.querySelector('header');
+            
+            if (currentScroll > 100) {
+                header.style.padding = '1rem 0';
+                header.style.backgroundColor = 'rgba(10, 14, 23, 0.95)';
+            } else {
+                header.style.padding = '2rem 0';
+                header.style.backgroundColor = 'rgba(10, 14, 23, 0.8)';
+            }
+            
+            updateParallax();
+            lastScroll = currentScroll;
+        });
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            createStarfield();
+            
+            // Add fade-in animations for content
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe essay and discussion cards
+            document.querySelectorAll('.essay-card, .discussion-card, .principle-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+            
+            // Button interactions
+            document.querySelectorAll('.btn-primary').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

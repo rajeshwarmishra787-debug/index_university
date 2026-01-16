@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmic Universe - Highly Reactive Landing Page</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --space-black: #0a0e17;
+            --deep-space: #050811;
+            --nebula-purple: #2a1e3a;
+            --nebula-blue: #1a2236;
+            --cosmic-cyan: #00e0ff;
+            --star-yellow: #ffd700;
+            --accent-pink: #ff00ff;
+            --accent-blue: #3d5afe;
+            --text-glow: 0 0 10px var(--cosmic-cyan), 0 0 20px var(--cosmic-cyan);
+            --font-space: 'Orbitron', 'Arial', sans-serif;
+            --font-neon: 'Rajdhani', 'Arial', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-space);
+            background-color: var(--deep-space);
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Cosmic Background Canvas */
+        #cosmicCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* Main Container */
+        .cosmic-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header with Glitch Effect */
+        .cosmic-header {
+            text-align: center;
+            padding: 4rem 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .title-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .main-title {
+            font-size: 4.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: white;
+            text-shadow: var(--text-glow);
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .main-title::before {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            color: var(--accent-pink);
+            text-shadow: 0 0 15px var(--accent-pink);
+            animation: glitch 3s infinite;
+            clip-path: inset(0 0 50% 0);
+        }
+
+        .main-title::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            color: var(--cosmic-cyan);
+            text-shadow: 0 0 15px var(--cosmic-cyan);
+            animation: glitch 2s infinite reverse;
+            clip-path: inset(50% 0 0 0);
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: var(--cosmic-cyan);
+            margin-bottom: 2rem;
+            font-family: var(--font-neon);
+            letter-spacing: 0.2em;
+        }
+
+        /* Interactive Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            margin-bottom: 5rem;
+        }
+
+        .feature-card {
+            background: rgba(26, 34, 54, 0.6);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(0, 224, 255, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--cosmic-cyan), var(--accent-pink));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 35px rgba(0, 224, 255, 0.15);
+            border-color: rgba(0, 224, 255, 0.5);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--cosmic-cyan);
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 15px var(--cosmic-cyan);
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: white;
+            font-weight: 600;
+        }
+
+        .feature-description {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-family: var(--font-neon);
+        }
+
+        /* Interactive Elements */
+        .interactive-elements {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .interactive-btn {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, rgba(0, 224, 255, 0.2), rgba(255, 0, 255, 0.2));
+            border: 2px solid rgba(0, 224, 255, 0.5);
+            color: white;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: var(--font-neon);
+            letter-spacing: 0.1em;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .interactive-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--cosmic-cyan), var(--accent-pink));
+            z-index: -1;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .interactive-btn:hover {
+            color: var(--space-black);
+            border-color: transparent;
+            box-shadow: 0 0 20px rgba(0, 224, 255, 0.5);
+        }
+
+        .interactive-btn:hover::before {
+            transform: scaleX(1);
+        }
+
+        /* Particle Controls */
+        .particle-controls {
+            background: rgba(10, 14, 23, 0.8);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 4rem;
+            border: 1px solid rgba(0, 224, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .control-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--cosmic-cyan);
+            text-align: center;
+        }
+
+        .control-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .control-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .control-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-family: var(--font-neon);
+        }
+
+        .control-slider {
+            width: 100%;
+            height: 8px;
+            background: rgba(0, 224, 255, 0.2);
+            border-radius: 4px;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .control-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background: var(--cosmic-cyan);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 10px var(--cosmic-cyan);
+        }
+
+        /* Footer */
+        .cosmic-footer {
+            text-align: center;
+            margin-top: 5rem;
+            padding: 2rem;
+            border-top: 1px solid rgba(0, 224, 255, 0.2);
+            color: rgba(255, 255, 255, 0.6);
+            font-family: var(--font-neon);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes glitch {
+            0% {
+                transform: translate(0);
+            }
+            20% {
+                transform: translate(-3px, 3px);
+            }
+            40% {
+                transform: translate(-3px, -3px);
+            }
+            60% {
+                transform: translate(3px, 3px);
+            }
+            80% {
+                transform: translate(3px, -3px);
+            }
+            100% {
+                transform: translate(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .interactive-elements {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .interactive-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Cosmic Background Canvas -->
+    <canvas id="cosmicCanvas"></canvas>
+
+    <div class="cosmic-container">
+        <!-- Header Section -->
+        <header class="cosmic-header">
+            <div class="title-container">
+                <h1 class="main-title" data-text="COSMIC UNIVERSE">COSMIC UNIVERSE</h1>
+            </div>
+            <p class="subtitle">HIGHLY REACTIVE & INTERACTIVE EXPERIENCE</p>
+            <div class="interactive-elements">
+                <button class="interactive-btn" id="nebulaBtn">
+                    <i class="fas fa-cloud"></i> Generate Nebula
+                </button>
+                <button class="interactive-btn" id="supernovaBtn">
+                    <i class="fas fa-fire"></i> Trigger Supernova
+                </button>
+                <button class="interactive-btn" id="blackholeBtn">
+                    <i class="fas fa-circle"></i> Create Black Hole
+                </button>
+            </div>
+        </header>
+
+        <!-- Features Grid -->
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-atom"></i>
+                </div>
+                <h3 class="feature-title">Dynamic Particle System</h3>
+                <p class="feature-description">
+                    Thousands of interactive particles respond to your mouse movements, creating mesmerizing trails and formations in real-time.
+                </p>
+                <div class="control-item">
+                    <label class="control-label">Particle Density</label>
+                    <input type="range" min="50" max="500" value="200" class="control-slider" id="particleDensity">
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h3 class="feature-title">Reactive Stars & Nebulas</h3>
+                <p class="feature-description">
+                    Click anywhere to create new stars. Drag to form glowing nebulas. Each interaction creates unique cosmic patterns.
+                </p>
+                <div class="control-item">
+                    <label class="control-label">Star Brightness</label>
+                    <input type="range" min="1" max="10" value="5" class="control-slider" id="starBrightness">
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-meteor"></i>
+                </div>
+                <h3 class="feature-title">Cosmic Events</h3>
+                <p class="feature-description">
+                    Trigger supernovas, black holes, and meteor showers with interactive controls. Watch as the universe responds to your commands.
+                </p>
+                <div class="control-item">
+                    <label class="control-label">Event Intensity</label>
+                    <input type="range" min="1" max="10" value="5" class="control-slider" id="eventIntensity">
+                </div>
+            </div>
+        </div>
+
+        <!-- Particle Controls -->
+        <div class="particle-controls">
+            <h3 class="control-title">COSMIC CONTROLS</h3>
+            <div class="control-grid">
+                <div class="control-item">
+                    <label class="control-label">Gravity Strength</label>
+                    <input type="range" min="1" max="100" value="50" class="control-slider" id="gravityControl">
+                </div>
+                <div class="control-item">
+                    <label class="control-label">Color Palette</label>
+                    <input type="range" min="1" max="3" value="1" class="control-slider" id="colorPalette">
+                </div>
+                <div class="control-item">
+                    <label class="control-label">Speed Multiplier</label>
+                    <input type="range" min="1" max="10" value="5" class="control-slider" id="speedControl">
+                </div>
+                <div class="control-item">
+                    <label class="control-label">Particle Size</label>
+                    <input type="range" min="1" max="20" value="5" class="control-slider" id="sizeControl">
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="cosmic-footer">
+            <p>EXPLORE THE COSMOS • INTERACT WITH THE UNIVERSE • EXPERIENCE INFINITY</p>
+            <p style="margin-top: 1rem; font-size: 0.8rem;">
+                <i class="fas fa-code"></i> Built with WebGL & Canvas • 
+                <i class="fas fa-mouse-pointer"></i> Fully Interactive • 
+                <i class="fas fa-rocket"></i> Real-time Physics
+            </p>
+        </footer>
+    </div>
+
+    <!-- JavaScript for Interactive Cosmic Background -->
+    <script>
+        // Canvas setup
+        const canvas = document.getElementById('cosmicCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Set canvas to full window size
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        // Particle system
+        let particles = [];
+        let mouse = { x: null, y: null, radius: 100 };
+        let animationId;
+        
+        // Color palettes
+        const palettes = [
+            { primary: '#00e0ff', secondary: '#ff00ff', accent: '#ffd700' }, // Cyan-Pink
+            { primary: '#ff6b6b', secondary: '#4ecdc4', accent: '#45b7d1' }, // Red-Teal
+            { primary: '#96f2d7', secondary: '#d8b4fe', accent: '#f9a8d4' }  // Pastel
+        ];
+        
+        let currentPalette = 0;
+        
+        // Particle class
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 5 + 1;
+                this.baseSize = this.size;
+                this.speedX = Math.random() * 3 - 1.5;
+                this.speedY = Math.random() * 3 - 1.5;
+                this.color = palettes[currentPalette].primary;
+                this.glow = 0;
+                this.glowDirection = 0.05;
+            }
+            
+            update() {
+                // Apply gravity to mouse
+                const dx = mouse.x - this.x;
+                const dy = mouse.y - this.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                
+                if (distance < mouse.radius) {
+                    const force = (mouse.radius - distance) / mouse.radius;
+                    const forceDirectionX = dx / distance;
+                    const forceDirectionY = dy / distance;
+                    
+                    this.x -= forceDirectionX * force * 5;
+                    this.y -= forceDirectionY * force * 5;
+                }
+                
+                // Move particle
+                this.x += this.speedX;
+                this.y += this.speedY;
+                
+                // Bounce off walls
+                if (this.x > canvas.width || this.x < 0) this.speedX = -this.speedX;
+                if (this.y > canvas.height || this.y < 0) this.speedY = -this.speedY;
+                
+                // Pulsating glow effect
+                this.glow += this.glowDirection;
+                if (this.glow > 1 || this.glow < 0) this.glowDirection = -this.glowDirection;
+                
+                // Adjust size based on mouse proximity
+                if (distance < 100) {
+                    this.size = this.baseSize * 2;
+                } else {
+                    this.size = this.baseSize;
+                }
+            }
+            
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                
+                // Glow effect
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size * (1 + this.glow * 0.5), 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = 0.3 * (1 - this.glow);
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+        }
+        
+        // Initialize particles
+        function initParticles(count) {
+            particles = [];
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle());
+            }
+        }
+        
+        // Connect particles with lines
+        function connectParticles() {
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (distance < 100) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = palettes[currentPalette].secondary;
+                        ctx.lineWidth = 0.2;
+                        ctx.globalAlpha = 1 - distance / 100;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                        ctx.globalAlpha = 1;
+                    }
+                }
+            }
+        }
+        
+        // Animation loop
+        function animate() {
+            // Clear with a fading effect
+            ctx.fillStyle = 'rgba(5, 8, 17, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Update and draw particles
+            for (let particle of particles) {
+                particle.update();
+                particle.draw();
+            }
+            
+            // Connect particles
+            connectParticles();
+            
+            // Add stars in background
+            drawStars();
+            
+            animationId = requestAnimationFrame(animate);
+        }
+        
+        // Draw background stars
+        function drawStars() {
+            for (let i = 0; i < 50; i++) {
+                const x = (i * 37) % canvas.width;
+                const y = (i * 23) % canvas.height;
+                const size = Math.sin(Date.now() / 1000 + i) * 2 + 2;
+                
+                ctx.beginPath();
+                ctx.arc(x, y, size, 0, Math.PI * 2);
+                ctx.fillStyle = palettes[currentPalette].accent;
+                ctx.fill();
+            }
+        }
+        
+        // Event Listeners
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.x;
+            mouse.y = e.y;
+        });
+        
+        window.addEventListener('mouseout', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+        
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initParticles(document.getElementById('particleDensity').value);
+        });
+        
+        // Interactive buttons
+        document.getElementById('nebulaBtn').addEventListener('click', () => {
+            // Create nebula effect
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    particles.push(new Particle());
+                }, i * 10);
+            }
+        });
+        
+        document.getElementById('supernovaBtn').addEventListener('click', () => {
+            // Create supernova effect
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            
+            for (let i = 0; i < 200; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 5 + 2;
+                
+                const particle = new Particle();
+                particle.x = centerX;
+                particle.y = centerY;
+                particle.speedX = Math.cos(angle) * speed;
+                particle.speedY = Math.sin(angle) * speed;
+                particle.color = palettes[currentPalette].accent;
+                particle.size = Math.random() * 4 + 2;
+                
+                particles.push(particle);
+            }
+        });
+        
+        document.getElementById('blackholeBtn').addEventListener('click', () => {
+            // Create black hole effect
+            mouse.radius = 200;
+            setTimeout(() => {
+                mouse.radius = 100;
+            }, 2000);
+        });
+        
+        // Control sliders
+        document.getElementById('particleDensity').addEventListener('input', (e) => {
+            initParticles(e.target.value);
+        });
+        
+        document.getElementById('colorPalette').addEventListener('input', (e) => {
+            currentPalette = e.target.value - 1;
+        });
+        
+        // Initialize and start animation
+        initParticles(200);
+        animate();
+    </script>
+</body>
+</html>

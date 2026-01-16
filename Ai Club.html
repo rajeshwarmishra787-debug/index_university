@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Club | Pandit Shambhunath Shukla University</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ai-blue: #1a237e;
+            --ai-light-blue: #283593;
+            --ai-accent: #00bcd4;
+            --ai-dark: #0d47a1;
+            --ai-gradient: linear-gradient(135deg, #1a237e, #0d47a1, #1565c0);
+            --university-gold: #D4A017;
+            --university-maroon: #8B0000;
+            --university-cream: #FFF8E7;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: linear-gradient(135deg, #0a192f 0%, #1a237e 100%);
+            color: white;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header with AI Theme */
+        header {
+            background: var(--ai-gradient);
+            padding: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .ai-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .ai-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--ai-accent), #00e5ff);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0, 188, 212, 0.3);
+            animation: pulse 3s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .ai-title {
+            font-family: var(--font-heading);
+            font-size: 2.8rem;
+            background: linear-gradient(to right, #fff, var(--ai-accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0, 188, 212, 0.2);
+        }
+
+        .university-subtitle {
+            color: var(--university-gold);
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-top: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .page-title {
+            color: var(--ai-accent);
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 500;
+            margin-top: 1rem;
+            border-bottom: 2px solid var(--ai-accent);
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+
+        /* Navigation */
+        .nav-container {
+            background: rgba(10, 25, 47, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--ai-accent);
+        }
+
+        .nav-links {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 188, 212, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .nav-link:hover::before {
+            left: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--ai-accent);
+            background: rgba(0, 188, 212, 0.1);
+        }
+
+        .nav-link.active {
+            color: var(--ai-accent);
+            background: rgba(0, 188, 212, 0.15);
+            border: 1px solid var(--ai-accent);
+        }
+
+        /* Main Content */
+        .main-container {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: rgba(10, 25, 47, 0.7);
+            border: 1px solid rgba(0, 188, 212, 0.3);
+            border-radius: 20px;
+            padding: 4rem;
+            margin-bottom: 4rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 188, 212, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .hero-title span {
+            background: linear-gradient(to right, var(--ai-accent), #00e5ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-item {
+            background: rgba(0, 188, 212, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 188, 212, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            background: rgba(0, 188, 212, 0.15);
+            border-color: var(--ai-accent);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--ai-accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Core Members Grid */
+        .core-members {
+            margin: 5rem 0;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, transparent, var(--ai-accent), transparent);
+        }
+
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .member-card {
+            background: rgba(10, 25, 47, 0.8);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(0, 188, 212, 0.2);
+            position: relative;
+        }
+
+        .member-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 188, 212, 0.2);
+            border-color: var(--ai-accent);
+        }
+
+        .member-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--ai-accent), #00e5ff);
+        }
+
+        .card-header {
+            padding: 2rem 2rem 1rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .member-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, var(--university-gold), #ffd700);
+            color: var(--ai-blue);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .member-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--ai-accent);
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 0 20px rgba(0, 188, 212, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .member-card:hover .member-image {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 188, 212, 0.5);
+        }
+
+        .member-name {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .member-role {
+            font-size: 1.1rem;
+            color: var(--ai-accent);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .member-position {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            background: rgba(0, 188, 212, 0.1);
+            padding: 0.3rem 1rem;
+            border-radius: 15px;
+            display: inline-block;
+        }
+
+        .card-content {
+            padding: 0 2rem 2rem;
+        }
+
+        .member-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .skill-tag {
+            padding: 0.4rem 0.8rem;
+            background: rgba(0, 188, 212, 0.15);
+            border-radius: 15px;
+            font-size: 0.85rem;
+            color: var(--ai-accent);
+            border: 1px solid rgba(0, 188, 212, 0.3);
+        }
+
+        .member-contact {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .contact-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            background: rgba(0, 188, 212, 0.2);
+            border: 1px solid rgba(0, 188, 212, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .contact-btn:hover {
+            background: var(--ai-accent);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 188, 212, 0.3);
+        }
+
+        /* Projects Showcase */
+        .projects-section {
+            margin: 5rem 0;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            background: rgba(10, 25, 47, 0.8);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(0, 188, 212, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--ai-accent);
+            box-shadow: 0 10px 25px rgba(0, 188, 212, 0.2);
+        }
+
+        .project-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--ai-accent), #00e5ff);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-title {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .project-desc {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Join Section */
+        .join-section {
+            background: linear-gradient(135deg, rgba(10, 25, 47, 0.9), rgba(26, 35, 126, 0.9));
+            border-radius: 20px;
+            padding: 4rem;
+            text-align: center;
+            margin: 5rem 0;
+            border: 1px solid rgba(0, 188, 212, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .join-title {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .join-subtitle {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .join-btn {
+            background: linear-gradient(135deg, var(--ai-accent), #00e5ff);
+            color: var(--ai-blue);
+            border: none;
+            padding: 1rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .join-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 188, 212, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 25, 47, 0.95);
+            padding: 4rem 0 2rem;
+            border-top: 2px solid var(--ai-accent);
+            margin-top: 5rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--ai-accent);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--ai-accent);
+            transform: translateX(5px);
+        }
+
+        .contact-info {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+        }
+
+        .contact-info i {
+            color: var(--ai-accent);
+            margin-right: 0.8rem;
+            width: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 188, 212, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ai-accent);
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: var(--ai-accent);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .members-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .nav-links {
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 0 1.5rem;
+            }
+            
+            .ai-title {
+                font-size: 2.2rem;
+            }
+            
+            .main-container {
+                padding: 0 1.5rem;
+            }
+            
+            .hero-section {
+                padding: 2rem;
+            }
+            
+            .member-card {
+                max-width: 400px;
+                margin: 0 auto;
+            }
+            
+            .join-section {
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .ai-title {
+                font-size: 1.8rem;
+            }
+            
+            .ai-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.8rem;
+            }
+            
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .members-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="ai-logo">
+                <div class="ai-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div>
+                    <h1 class="ai-title">AI Innovation Club</h1>
+                    <p class="university-subtitle">Pandit Shambhunath Shukla University</p>
+                    <h2 class="page-title">Core Team & Contact</h2>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-container">
+        <div class="nav-links">
+            <a href="#" class="nav-link">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <a href="#" class="nav-link">
+                <i class="fas fa-bullseye"></i> Vision & Mission
+            </a>
+            <a href="#" class="nav-link active">
+                <i class="fas fa-users"></i> AI Club
+            </a>
+            <a href="#" class="nav-link">
+                <i class="fas fa-project-diagram"></i> Projects
+            </a>
+            <a href="#" class="nav-link">
+                <i class="fas fa-calendar-alt"></i> Events
+            </a>
+            <a href="#" class="nav-link">
+                <i class="fas fa-trophy"></i> Hackathons
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <h1 class="hero-title">Pioneering <span>Artificial Intelligence</span> Research & Innovation</h1>
+            <p class="hero-subtitle">
+                Welcome to the official AI Club of Pandit Shambhunath Shukla University. We are a community of passionate 
+                students, researchers, and faculty dedicated to exploring the frontiers of Artificial Intelligence, 
+                Machine Learning, and Data Science.
+            </p>
+            
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Active Members</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Research Projects</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Hackathon Wins</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Patents Filed</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Members Section -->
+        <section class="core-members">
+            <h2 class="section-title">Our Core Team</h2>
+            <div class="members-grid">
+                <!-- Vice Chancellor -->
+                <div class="member-card">
+                    <div class="member-badge">Patron</div>
+                    <div class="card-header">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                             alt="Prof. Ram Shankar Tiwari" class="member-image">
+                        <h3 class="member-name">Prof. Ram Shankar TIWARI</h3>
+                        <p class="member-role">Club Patron</p>
+                        <span class="member-position">Vice Chancellor</span>
+                    </div>
+                    <div class="card-content">
+                        <p style="color: rgba(255, 255, 255, 0.8); margin-bottom: 1rem;">
+                            Visionary leader supporting AI research initiatives across the university. 
+                            PhD in Physics with expertise in computational models.
+                        </p>
+                        <div class="member-skills">
+                            <span class="skill-tag">Research Leadership</span>
+                            <span class="skill-tag">Strategic Planning</span>
+                            <span class="skill-tag">Academic Excellence</span>
+                        </div>
+                        <div class="member-contact">
+                            <a href="mailto:vc@psu.edu.in" class="contact-btn">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                            <a href="#" class="contact-btn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="contact-btn">
+                                <i class="fas fa-globe"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Club Head -->
+                <div class="member-card">
+                    <div class="member-badge">Head</div>
+                    <div class="card-header">
+                        <img src="chotu.jpeg" 
+                             alt="Dr. Manish Taram" class="member-image">
+                        <h3 class="member-name">Dr. Manish Taram</h3>
+                        <p class="member-role">Club Head & Lead Researcher</p>
+                        <span class="member-position">Assistant Professor</span>
+                    </div>
+                    <div class="card-content">
+                        <p style="color: rgba(255, 255, 255, 0.8); margin-bottom: 1rem;">
+                            AI/ML expert with PhD in Computer Science. Leads cutting-edge research in 
+                            Neural Networks and Deep Learning applications.
+                        </p>
+                        <div class="member-skills">
+                            <span class="skill-tag">Machine Learning</span>
+                            <span class="skill-tag">Deep Learning</span>
+                            <span class="skill-tag">Research Methodology</span>
+                            <span class="skill-tag">Python</span>
+                        </div>
+                        <div class="member-contact">
+                            <a href="mailto:manish.taram@psu.edu.in" class="contact-btn">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                            <a href="#" class="contact-btn">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="#" class="contact-btn">
+                                <i class="fas fa-file-pdf"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Full Stack Web Developer -->
+                <div class="member-card">
+                    <div class="member-badge">Tech Lead</div>
+                    <div class="card-header">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                             alt="Rajeshwar Mishra" class="member-image">
+                        <h3 class="member-name">Rajeshwar Mishra</h3>
+                        <p class="member-role">Full Stack Web Developer</p>
+                        <span class="member-position">Technical Lead</span>
+                    </div>
+                    <div class="card-content">
+                        <p style="color: rgba(255, 255, 255, 0.8); margin-bottom: 1rem;">
+                            Expert in MERN stack with 3+ years experience. Builds scalable web applications 
+                            and AI-powered interfaces for research projects.
+                        </p>
+                        <div class="member-skills">
+                            <span class="skill-tag">React.js</span>
+                            <span class="skill-tag">Node.js</span>
+                            <span class="skill-tag">MongoDB</span>
+                            <span class="skill-tag">TypeScript</span>
+                            <span class="skill-tag">UI/UX</span>
+                        </div>
+                        <div class="member-contact">
+                            <a href="mailto:rajeshwar.mishra@psu.edu.in" class="contact-btn">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                            <a href="#" class="contact-btn">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="#" class="contact-btn">
+                                <i class="fas fa-globe"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game Developer -->
+                <div class="member-card">
+                    <div class="member-badge">Game Dev</div>
+                    <div class="card-header">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                             alt="Ashrut Tiwari" class="member-image">
+                        <h3 class="member-name">Ashrut Tiwari</h3>
+                        <p class="member-role">Game Developer & AR/VR Specialist</p>
+                        <span class="member-position">Technical Lead</span>
+                    </div>
+                    <div class="card-content">
+                        <p style="color: rgba(255, 255, 255, 0.8); margin-bottom: 1rem;">
+                            Creates immersive gaming experiences and AR/VR applications with AI integration. 
+                            Expertise in Unity, Unreal Engine, and 3D graphics.
+                        </p>
+                        <div class="member-skills">
+                            <span class="skill-tag">Unity</span>
+                            <span class="skill-tag">Unreal Engine</span>
+                            <span class="skill-tag">C#</span>
+                            <span class="skill-tag">AR/VR</span>
+                            <span class="skill-tag">3D Modeling</span>
+                        </div>
+                        <div class="member-contact">
+                            <a href="mailto:ashrut.tiwari@psu.edu.in" class="contact-btn">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                            <a href="#" class="contact-btn">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="#" class="contact-btn">
+                                <i class="fab fa-unity"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blockchain Engineer -->
+                <div class="member-card">
+                    <div class="member-badge">Blockchain</div>
+                    <div class="card-header">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                             alt="Sorabh Majhee" class="member-image">
+                        <h3 class="member-name">Sorabh Majhee</h3>
+                        <p class="member-role">Software Engineer - Blockchain</p>
+                        <span class="member-position">Blockchain Lead</span>
+                    </div>
+                    <div class="card-content">
+                        <p style="color: rgba(255, 255, 255, 0.8); margin-bottom: 1rem;">
+                            Blockchain specialist developing decentralized AI solutions. Expertise in 
+                            Smart Contracts, Web3, and integrating AI with blockchain technology.
+                        </p>
+                        <div class="member-skills">
+                            <span class="skill-tag">Solidity</span>
+                            <span class="skill-tag">Ethereum</span>
+                            <span class="skill-tag">Smart Contracts</span>
+                            <span class="skill-tag">Web3.js</span>
+                            <span class="skill-tag">Decentralized AI</span>
+                        </div>
+                        <div class="member-contact">
+                            <a href="mailto:sorabh.majhee@psu.edu.in" class="contact-btn">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                            <a href="#" class="contact-btn">
+                                <i class="fab fa-ethereum"></i>
+                            </a>
+                            <a href="#" class="contact-btn">
+                                <i class="fas fa-code"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Showcase -->
+        <section class="projects-section">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3 class="project-title">AI-Powered Chatbot</h3>
+                    <p class="project-desc">
+                        Intelligent chatbot for university queries using NLP and Machine Learning algorithms.
+                    </p>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-icon">
+                        <i class="fas fa-vr-cardboard"></i>
+                    </div>
+                    <h3 class="project-title">AR Campus Navigation</h3>
+                    <p class="project-desc">
+                        Augmented Reality app for campus navigation with AI-based object recognition.
+                    </p>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="project-title">Blockchain + AI Security</h3>
+                    <p class="project-desc">
+                        Secure student records using blockchain with AI-powered anomaly detection.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Join Section -->
+        <section class="join-section">
+            <h2 class="join-title">Join the AI Revolution</h2>
+            <p class="join-subtitle">
+                Passionate about Artificial Intelligence? Want to work on cutting-edge projects with our expert team?
+                Join the AI Club today and be part of the next generation of AI innovators.
+            </p>
+            <button class="join-btn">
+                <i class="fas fa-user-plus"></i> Become a Member
+            </button>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>AI Club</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-arrow-right"></i> Core Team</a></li>
+                        <li><a href="#"><i class="fas fa-arrow-right"></i> Ongoing Projects</a></li>
+                        <li><a href="#"><i class="fas fa-arrow-right"></i> Research Papers</a></li>
+                        <li><a href="#"><i class="fas fa-arrow-right"></i> Workshops</a></li>
+                        <li><a href="#"><i class="fas fa-arrow-right"></i> AI Resources</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Contact AI Club</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> AI Research Lab<br>
+                           Computer Science Department<br>
+                           Pandit Shambhunath Shukla University</p>
+                        <p><i class="fas fa-envelope"></i> ai.club@psuniversity.edu.in</p>
+                        <p><i class="fas fa-phone"></i> +91 9876543210 (Club Head)</p>
+                        <p><i class="fas fa-clock"></i> Lab Hours: Mon-Sat 10 AM - 6 PM</p>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Follow Our Research</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-newspaper"></i> Latest Publication:<br>
+                           "AI in Healthcare: Predictive Models for Disease Diagnosis"</p>
+                        <p><i class="fas fa-trophy"></i> Recent Achievement:<br>
+                           Won National AI Hackathon 2023</p>
+                        
+                        <div class="social-links">
+                            <a href="#" class="social-icon">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="#" class="social-icon">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="social-icon">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="social-icon">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 AI Innovation Club - Pandit Shambhunath Shukla University. All Rights Reserved.</p>
+                <p style="margin-top: 0.5rem;">Empowering Minds with Artificial Intelligence | Building the Future Today</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Interactive functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Join button functionality
+            const joinBtn = document.querySelector('.join-btn');
+            joinBtn.addEventListener('click', function() {
+                const modal = document.createElement('div');
+                modal.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0, 0, 0, 0.8);
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    z-index: 10000;
+                    backdrop-filter: blur(5px);
+                `;
+                
+                modal.innerHTML = `
+                    <div style="
+                        background: linear-gradient(135deg, #0a192f, #1a237e);
+                        padding: 3rem;
+                        border-radius: 20px;
+                        border: 2px solid var(--ai-accent);
+                        max-width: 500px;
+                        width: 90%;
+                        text-align: center;
+                    ">
+                        <h3 style="color: var(--ai-accent); margin-bottom: 1rem; font-size: 1.8rem;">Join AI Club</h3>
+                        <p style="color: rgba(255, 255, 255, 0.9); margin-bottom: 2rem;">
+                            Fill out the form below to join our AI Club. We'll contact you with next steps.
+                        </p>
+                        <input type="text" placeholder="Your Name" style="
+                            width: 100%;
+                            padding: 1rem;
+                            margin-bottom: 1rem;
+                            background: rgba(255, 255, 255, 0.1);
+                            border: 1px solid var(--ai-accent);
+                            border-radius: 10px;
+                            color: white;
+                        ">
+                        <input type="email" placeholder="Email Address" style="
+                            width: 100%;
+                            padding: 1rem;
+                            margin-bottom: 1rem;
+                            background: rgba(255, 255, 255, 0.1);
+                            border: 1px solid var(--ai-accent);
+                            border-radius: 10px;
+                            color: white;
+                        ">
+                        <textarea placeholder="Why do you want to join AI Club?" style="
+                            width: 100%;
+                            padding: 1rem;
+                            margin-bottom: 1.5rem;
+                            background: rgba(255, 255, 255, 0.1);
+                            border: 1px solid var(--ai-accent);
+                            border-radius: 10px;
+                            color: white;
+                            height: 100px;
+                        "></textarea>
+                        <button id="submitJoin" style="
+                            background: linear-gradient(135deg, var(--ai-accent), #00e5ff);
+                            color: var(--ai-blue);
+                            border: none;
+                            padding: 1rem 2rem;
+                            border-radius: 25px;
+                            font-weight: bold;
+                            cursor: pointer;
+                            margin-right: 1rem;
+                        ">Submit Application</button>
+                        <button id="closeModal" style="
+                            background: transparent;
+                            color: white;
+                            border: 1px solid var(--ai-accent);
+                            padding: 1rem 2rem;
+                            border-radius: 25px;
+                            cursor: pointer;
+                        ">Cancel</button>
+                    </div>
+                `;
+                
+                document.body.appendChild(modal);
+                
+                document.getElementById('submitJoin').addEventListener('click', function() {
+                    alert('Thank you for your interest! We will contact you soon.');
+                    document.body.removeChild(modal);
+                });
+                
+                document.getElementById('closeModal').addEventListener('click', function() {
+                    document.body.removeChild(modal);
+                });
+                
+                modal.addEventListener('click', function(e) {
+                    if (e.target === modal) {
+                        document.body.removeChild(modal);
+                    }
+                });
+            });
+            
+            // Contact button functionality
+            const contactBtns = document.querySelectorAll('.contact-btn');
+            contactBtns.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const icon = this.querySelector('i');
+                    const memberCard = this.closest('.member-card');
+                    const memberName = memberCard.querySelector('.member-name').textContent;
+                    
+                    if (icon.classList.contains('fa-envelope')) {
+                        alert(`Email contact for ${memberName} will open in your default email client.`);
+                    } else if (icon.classList.contains('fa-github')) {
+                        alert(`Opening GitHub profile for ${memberName}`);
+                    } else if (icon.classList.contains('fa-linkedin-in')) {
+                        alert(`Opening LinkedIn profile for ${memberName}`);
+                    }
+                });
+            });
+            
+            // Animate member cards on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }, index * 200);
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe member cards
+            document.querySelectorAll('.member-card').forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+            
+            // Smooth scroll for navigation
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if(targetId !== '#') {
+                        const targetElement = document.querySelector(targetId);
+                        if(targetElement) {
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 100,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
